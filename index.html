@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뮤직뱅크 - AI 작사가</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🎵 뮤직뱅크</h1>
+            <p class="subtitle">AI 작사가와 함께하는 음악 창작</p>
+        </header>
+
+        <main class="main-content">
+            <!-- API 키 설정 섹션 -->
+            <section class="api-section">
+                <div class="card">
+                    <h2>🔑 API 설정</h2>
+                    <div class="input-group">
+                        <label for="apiKey">Gemini API 키</label>
+                        <div class="input-container">
+                            <input type="password" id="apiKey" placeholder="API 키를 입력하세요">
+                            <button id="saveApiKey" class="btn btn-primary">저장</button>
+                        </div>
+                        <small class="help-text">API 키는 로컬에 안전하게 저장됩니다</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 가사 생성 섹션 -->
+            <section class="lyrics-section">
+                <div class="card">
+                    <h2>✨ 가사 생성</h2>
+                    <div class="input-group">
+                        <label for="topic">주제 또는 내용</label>
+                        <textarea id="topic" placeholder="노래의 주제, 감정, 상황 등을 자유롭게 입력해주세요...&#10;예: 사랑, 이별, 희망, 여행, 친구 등"></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="style">음악 스타일 (선택사항)</label>
+                        <select id="style">
+                            <option value="">자동 추천</option>
+                            <option value="pop">팝</option>
+                            <option value="rock">록</option>
+                            <option value="ballad">발라드</option>
+                            <option value="hip-hop">힙합</option>
+                            <option value="jazz">재즈</option>
+                            <option value="electronic">일렉트로닉</option>
+                            <option value="folk">포크</option>
+                            <option value="r&b">R&B</option>
+                        </select>
+                    </div>
+
+                    <button id="generateLyrics" class="btn btn-generate">
+                        <span class="btn-text">🎤 가사 생성하기</span>
+                        <span class="loading" style="display: none;">생성 중...</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 결과 출력 섹션 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="card">
+                    <h2>🎶 생성된 가사</h2>
+                    <div class="result-content">
+                        <div class="song-info">
+                            <h3>노래 정보</h3>
+                            <div class="info-item">
+                                <strong>제목:</strong> <span id="songTitle"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>스타일:</strong> <span id="songStyle"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="lyrics-output">
+                            <h3>가사</h3>
+                            <div class="lyrics-text" id="lyricsText"></div>
+                        </div>
+
+                        <div class="suno-format">
+                            <h3>SUNO AI 양식</h3>
+                            <div class="format-text" id="sunoFormat"></div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="copyLyrics" class="btn btn-secondary">📋 가사 복사</button>
+                            <button id="copySuno" class="btn btn-secondary">🎵 SUNO 양식 복사</button>
+                            <button id="newGeneration" class="btn btn-outline">🔄 새로 생성</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Made with ❤️ for music creators</p>
+        </footer>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
